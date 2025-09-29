@@ -1,0 +1,65 @@
+# generate_html.py
+import os
+
+# --- 1. Definisikan Data atau Konten ---
+judul = "Website Statis dari Python ke GitHub Pages"
+nama_saya = "Fery"
+tahun = 2024
+data_simulasi = [
+    {"fitur": "Model", "nilai": "Predator-Prey"},
+    {"fitur": "Hosting", "nilai": "GitHub Pages"},
+    {"fitur": "Generator", "nilai": "Python"},
+]
+
+# --- 2. Tulis Kode HTML ---
+# Kita gunakan f-string untuk memasukkan variabel Python ke HTML
+html_content = f"""
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{judul}</title>
+    <style>
+        body {{ font-family: sans-serif; text-align: center; margin: 40px; background-color: #f0f0f5; }}
+        h1 {{ color: #333; }}
+        table {{ width: 50%; margin: 20px auto; border-collapse: collapse; }}
+        th, td {{ border: 1px solid #ccc; padding: 10px; }}
+    </style>
+</head>
+<body>
+    <h1>{judul}</h1>
+    <p>Dibuat oleh: {nama_saya} (Tahun {tahun})</p>
+    
+    <h2>Detail Proyek</h2>
+    <table>
+        <tr>
+            <th>Fitur</th>
+            <th>Nilai</th>
+        </tr>
+"""
+
+# Menambahkan baris tabel dari data Python
+for item in data_simulasi:
+    html_content += f"""
+        <tr>
+            <td>{item['fitur']}</td>
+            <td>{item['nilai']}</td>
+        </tr>
+"""
+
+# Penutup HTML
+html_content += """
+    </table>
+    <p>Website ini sepenuhnya statis dan di-*host* gratis oleh GitHub.</p>
+</body>
+</html>
+"""
+
+# --- 3. Simpan Output HTML ke File ---
+try:
+    with open('index.html', 'w') as f:
+        f.write(html_content)
+    print("SUCCESS: File index.html berhasil dibuat!")
+    print(f"File terletak di: {os.path.abspath('index.html')}")
+except Exception as e:
+    print(f"ERROR: Gagal membuat file HTML. {e}")
